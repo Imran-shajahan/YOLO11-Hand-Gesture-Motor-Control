@@ -1,0 +1,21 @@
+flowchart TD
+    A([Start]) --> B[Load custom YOLO11 model and webcam]
+    B --> C[Initialize serial or dry-run; send STOP]
+    C --> D[Capture frame and run YOLO prediction]
+    D --> E{One valid gesture class?}
+    E -- No --> F[STOP immediately]
+    E -- Yes --> G{Gesture}
+    G -- Stop / OK / no gesture --> F
+    G -- Thumbs up --> H[Forward candidate]
+    G -- Peace sign --> I[Reverse candidate]
+    H --> J{Three consecutive matching frames?}
+    I --> J
+    J -- No --> F
+    J -- Yes --> K[Select F or R]
+    F --> L[Send command on change or heartbeat]
+    K --> L
+    L --> M[Display detections and action]
+    M --> N{Quit or error?}
+    N -- No --> D
+    N -- Yes --> O[Attempt STOP and close camera and serial]
+    O --> P([End])

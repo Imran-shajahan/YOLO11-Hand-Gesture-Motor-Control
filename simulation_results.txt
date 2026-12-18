@@ -1,0 +1,22 @@
+Input: []                               Expected: S  Actual: S  PASS
+TX S: STOP / RED
+Input: ['like']                         Expected: S  Actual: S  PASS
+Input: ['like']                         Expected: S  Actual: S  PASS
+Input: ['like']                         Expected: F  Actual: F  PASS
+TX F: FORWARD / GREEN
+Input: ['stop']                         Expected: S  Actual: S  PASS
+TX S: STOP / RED
+Input: ['peace']                        Expected: S  Actual: S  PASS
+Input: ['peace']                        Expected: S  Actual: S  PASS
+Input: ['peace']                        Expected: R  Actual: R  PASS
+TX R: REVERSE / YELLOW
+Input: ['like', 'peace']                Expected: S  Actual: S  PASS
+TX S: STOP / RED
+Input: ['unknown']                      Expected: S  Actual: S  PASS
+Input: []                               Expected: S  Actual: S  PASS
+Input: ['ok']                           Expected: S  Actual: S  PASS
+Input: ['nogesture']                    Expected: S  Actual: S  PASS
+Input: ['like', 'nogesture']            Expected: S  Actual: S  PASS
+Input: ['peace', 'stop']                Expected: S  Actual: S  PASS
+TX S: STOP / RED
+All 15 simulated decision checks passed.
